@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ffe6ef;
+        min-height: 100dvh;
+        overflow: hidden;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+    }
+
+    h1 {
+        font-size: clamp(26px, 5vw, 40px);
+        color: #c90052;
+        margin: 0;
+    }
+
+    h2 {
+        font-size: clamp(16px, 4vw, 24px);
+        color: #a80045;
+        margin-top: 10px;
+    }
+
+    .button-row {
+        margin-top: 40px;
+        display: flex;
+        gap: clamp(10px, 4vw, 20px);
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+
+    #yesBtn {
+        padding: clamp(10px, 2vw, 15px) clamp(25px, 6vw, 45px);
+        font-size: clamp(14px, 4vw, 22px);
+        border-radius: 50px;
+        background: linear-gradient(to right, #ff4da6, #ff2e7b);
+        color: white;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0px 4px 14px rgba(255, 0, 102, 0.4);
+        transition: 0.2s;
+        font-weight: 600;
+    }
+
+    #yesBtn:hover { transform: scale(1.05); }
+
+    #noBtn {
+        padding: clamp(10px, 2vw, 15px) clamp(25px, 6vw, 45px);
+        font-size: clamp(14px, 4vw, 22px);
+        border-radius: 50px;
+        background: white;
+        border: 2px solid #e0e7ff;
+        color: #333;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        transition: 0.2s;
+        position: relative;
+        z-index: 9999;
+        max-width: 90vw;
+        white-space: nowrap;
+    }
+
+    .heart {
+        position: absolute;
+        color: #ff7aa8;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.5;
+        font-size: 20px;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0.7; }
+        100% { transform: translateY(-900px); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Rupsha ❤️</h1>
+<h2>Will you be my Valentine? 💖✨</h2>
+
+<div class="button-row" id="buttonRow">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No</button>
+</div>
+
+<script>
+    function makeHeart() {
+        const h = document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML = "💗";
+        h.style.left = Math.random() * window.innerWidth + "px";
+        h.style.bottom = "-20px";
+        h.style.fontSize = (16 + Math.random() * 24) + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }
+    setInterval(makeHeart, 800);
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    const messages = [
+        "Still no? Really? 😂", "You can’t escape love 💖",
+        "Nice try 😏", "No escape! 💘",
+        "You're testing my patience 😤💕", "Come on, say yes 😭",
+        "Why u running? 😂", "Just say yes 😒💕",
+        "Don't be shy 😉", "Not allowed 😎💗",
+        "Think again sweetheart 😘", "No button tired 😵‍💫",
+        "Try harder 😭😂", "Say YES already 😤💘",
+        "This won't end 😭", "Come back here! 🤨",
+        "Last warning 😤💕", "Press YES 😡💗",
+        "You can't run forever 😏", "Fine… keep clicking 😭🤣"
+    ];
+
+    let i = 0;
+    let isFree = false;
+
+    noBtn.addEventListener("click", () => {
+        noBtn.textContent = messages[i];
+        i = (i + 1) % messages.length;
+
+        if (!isFree) {
+            noBtn.style.position = "absolute";
+            isFree = true;
+        }
+
+        const btnW = noBtn.offsetWidth;
+        const btnH = noBtn.offsetHeight;
+
+        const maxX = window.innerWidth - btnW - 15;
+        const maxY = window.innerHeight - btnH - 15;
+
+        const newX = Math.max(10, Math.random() * maxX);
+        const newY = Math.max(10, Math.random() * maxY);
+
+        noBtn.style.left = newX + "px";
+        noBtn.style.top = newY + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+        window.location.href = "yes.html";
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Yeah ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(180deg, #ffd6e8 0%, #ffbeda 100%);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        position: relative;
+        animation: fadeIn 1.4s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* FLOATING HEARTS (Improved) */
+    .heart {
+        position: absolute;
+        color: #ff7aa8;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(0.8); opacity: 0.8; }
+        100% { transform: translateY(-900px) scale(1.4); opacity: 0; }
+    }
+
+    /* SPARKLES */
+    .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: sparkleAnim 3s infinite ease-out;
+    }
+
+    @keyframes sparkleAnim {
+        0% { transform: scale(0) translateY(0); opacity: 1; }
+        100% { transform: scale(1.5) translateY(-120px); opacity: 0; }
+    }
+
+    h1 {
+        font-size: 48px;
+        color: #d1005c;
+        margin: 0;
+        font-weight: 700;
+        text-shadow: 0 0 12px rgba(255,60,120,0.45);
+    }
+
+    h2 {
+        font-size: 24px;
+        color: #b30047;
+        margin-top: 10px;
+        text-shadow: 0 0 5px rgba(255,255,255,0.6);
+    }
+
+    /* MAIN CARD */
+    .photo-card {
+        margin-top: 22px;
+        width: 380px;
+        max-width: 90%;
+        background: rgba(255,255,255,0.75);
+        border-radius: 25px;
+        padding: 15px;
+        box-shadow: 0px 8px 25px rgba(255, 0, 102, 0.35);
+        position: relative;
+        overflow: hidden;
+        animation: floatCard 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCard {
+        from { transform: translateY(0px); }
+        to { transform: translateY(-12px); }
+    }
+
+    .photo-card img {
+        width: 100%;
+        border-radius: 20px;
+        display: block;
+    }
+
+    /* CIRCULAR ROTATING TEXT */
+    .circle-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 240px;
+        height: 240px;
+        pointer-events: none;
+        animation: rotateText 12s linear infinite;
+    }
+
+    @keyframes rotateText {
+        from { transform: translate(-50%, -50%) rotate(0deg); }
+        to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .circle-text span {
+        position: absolute;
+        left: 50%;
+        transform-origin: 0 120px;
+        font-size: 18px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 0 3px black;
+    }
+
+    /* RESPONSIVE SETTINGS */
+    @media (max-width: 600px) {
+        h1 { font-size: 32px; }
+        h2 { font-size: 18px; }
+        .photo-card { width: 300px; padding: 10px; }
+        .circle-text { width: 200px; height: 200px; }
+        .circle-text span { font-size: 14px; transform-origin: 0 100px; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1>My ❤️</h1>
+<h2>I knew you'd say YES, My Darling! 💗</h2>
+
+<!-- Main Image Card -->
+<div class="photo-card">
+    <img src="R.jpeg">
+
+    <!-- Circular Text -->
+    <div class="circle-text" id="circle"></div>
+</div>
+
+<h2>You make me the happiest! 💞</h2>
+
+<script>
+    /* Floating Hearts */
+    function makeHeart() {
+        const h = document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML = "💗";
+        h.style.left = Math.random() * window.innerWidth + "px";
+        h.style.bottom = "-20px";
+        h.style.fontSize = (22 + Math.random() * 22) + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }
+    setInterval(makeHeart, 600);
+
+    /* Sparkles */
+    function makeSparkle() {
+        const s = document.createElement("div");
+        s.classList.add("sparkle");
+        s.style.left = Math.random() * window.innerWidth + "px";
+        s.style.bottom = "-10px";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 3000);
+    }
+    setInterval(makeSparkle, 450);
+
+    
+</script>
+
+</body>
+</html>
